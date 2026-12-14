@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07111f"><meta name="description" content="Flight Simulator Enterprise — simulador 3D em desenvolvimento.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Flight Simulator Enterprise</title>
+</head>
+<body>
+<div id="boot"><div class="boot-mark">FSE</div><div class="boot-title">FLIGHT SIMULATOR <b>ENTERPRISE</b></div><div class="boot-track"><i></i></div><small>INICIALIZANDO MOTOR 3D</small></div>
+<div id="app" class="hidden">
+<header class="topbar">
+ <div class="brand"><div class="brand-icon">F</div><div><strong>FLIGHT SIMULATOR</strong><small>ENTERPRISE <span> / V1 FOUNDATION</span></small></div></div>
+ <div class="top-status"><span class="live-dot"></span> SIMULAÇÃO LOCAL <span class="divider"></span><span id="clock">00:00:00</span></div>
+ <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+</header>
+<main>
+ <section class="viewport-wrap">
+  <canvas id="renderCanvas"></canvas>
+  <div class="hud">
+   <div class="hud-left"><span class="eyebrow">FLIGHT DATA</span><div class="hud-big" id="hudSpeed">000 <small>KT</small></div><div class="hud-line">ALT <b id="hudAlt">0000 FT</b></div><div class="hud-line">HDG <b id="hudHeading">000°</b></div></div>
+   <div class="hud-right"><span class="mode-chip" id="viewLabel">EXTERNAL VIEW</span><div class="crosshair">＋</div><div class="hud-line">FPS <b id="fps">--</b></div></div>
+  </div>
+  <div class="scene-footer"><span><i></i> 3D WORLD ENGINE</span><span id="sceneState">SCENE READY</span></div>
+ </section>
+ <section class="control-deck">
+  <div class="deck-heading"><div><span class="eyebrow">FLIGHT CONTROL</span><h1>Centro de comando</h1></div><div class="aircraft-tag"><span class="aircraft-dot"></span><div><b>FSE TRAINER</b><small>AERONAVE DE TESTE VIRTUAL</small></div></div></div>
+  <div class="instrument-grid">
+   <div class="instrument"><label>VELOCIDADE</label><strong id="speedRead">000 <small>KT</small></strong><div class="meter"><i id="speedMeter"></i></div></div>
+   <div class="instrument"><label>ALTITUDE</label><strong id="altRead">0000 <small>FT</small></strong><div class="meter"><i id="altMeter"></i></div></div>
+   <div class="instrument"><label>PROA</label><strong id="headingRead">000<small>°</small></strong><div class="meter"><i id="headingMeter"></i></div></div>
+   <div class="instrument"><label>ATITUDE</label><strong id="pitchRead">00.0<small>°</small></strong><div class="meter"><i id="pitchMeter"></i></div></div>
+  </div>
+  <div class="lower-grid">
+   <div class="panel">
+    <div class="panel-title"><span>COMANDOS DE VOO</span><small>TOQUE OU USE O TECLADO</small></div>
+    <div class="control-row"><button class="control-key" data-key="left">◀</button><div class="control-caption"><b>ROLAGEM / AILERON</b><small>Inclinação lateral</small></div><button class="control-key" data-key="right">▶</button></div>
+    <div class="control-row"><button class="control-key" data-key="down">▼</button><div class="control-caption"><b>ARFAGEM / PROFUNDOR</b><small>Subir ou descer o nariz</small></div><button class="control-key" data-key="up">▲</button></div>
+    <div class="control-row"><button class="control-key" data-key="brake">▣</button><div class="control-caption"><b>FREIO / REDUÇÃO</b><small>Reduzir velocidade</small></div><button class="control-key" data-key="throttle">＋</button></div>
+    <div class="keyboard-hint">TECLADO: ← → inclinação · ↑ ↓ arfagem · W/S potência · Espaço freio</div>
+   </div>
+   <div class="panel">
+    <div class="panel-title"><span>SISTEMA DE CÂMERA</span><small>VISUALIZAÇÃO</small></div>
+    <div class="view-buttons"><button class="active" data-view="external">EXTERNA</button><button data-view="chase">PERSEGUIÇÃO</button><button data-view="top">SUPERIOR</button></div>
+    <div class="panel-title second"><span>SESSÃO</span><small>AMBIENTE DE TESTE</small></div>
+    <div class="session-line"><span>Condição</span><b>Tempo limpo · Dia</b></div><div class="session-line"><span>Cenário</span><b>Campo de testes FSE</b></div><div class="session-line"><span>Modelo 3D</span><b>Bloco de engenharia V1</b></div>
+    <button id="resetBtn" class="reset-btn">↺ &nbsp; REINICIAR SESSÃO</button>
+   </div>
+  </div>
+  <div class="notice"><b>NOTA DE DESENVOLVIMENTO</b><span>Esta é a fundação técnica jogável. A aeronave atual é um modelo provisório de engenharia; modelos GLB detalhados, cockpit funcional, aeroportos e sistemas aerodinâmicos avançados entram nas próximas etapas.</span></div>
+ </section>
+</main>
+</div>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+<script src="app.js"></script>
+</body></html>

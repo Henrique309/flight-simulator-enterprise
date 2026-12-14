@@ -1,0 +1,24 @@
+FLIGHT SIMULATOR ENTERPRISE — V1 FOUNDATION
+
+ESTA VERSÃO
+- Motor 3D Babylon.js (carregado por CDN).
+- Ambiente 3D de testes, pista, céu, nuvens e iluminação.
+- Modelo provisório de engenharia para validar câmera e comandos.
+- Controles por toque e teclado.
+- Câmeras externa, perseguição e superior.
+- Interface responsiva e base PWA.
+
+IMPORTANTE
+Esta ainda NÃO é uma simulação aerodinâmica certificada nem um produto equivalente a Microsoft Flight Simulator. A dinâmica de voo atual é simplificada e serve para validar a interação. O modelo atual é um bloco provisório, não uma aeronave final de alta fidelidade.
+A próxima fase deve substituir o modelo provisório por GLB detalhado, implementar cockpit e instrumentos funcionais, e evoluir o modelo de voo.
+
+PUBLICAR NO GITHUB PAGES
+1. Crie um repositório público.
+2. Envie index.html, styles.css, app.js, manifest.webmanifest, service-worker.js e esta pasta.
+3. Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4. Aguarde a publicação e abra o endereço fornecido pelo GitHub.
+
+CRÉDITOS / TECNOLOGIA
+Babylon.js: https://www.babylonjs.com/
+Documentação: https://doc.babylonjs.com/
+A engine é carregada de CDN; a primeira abertura precisa de internet.
